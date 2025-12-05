@@ -1,11 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Drawing.Text;
 using System.Windows.Forms;
 
 namespace WindowsFormsApp3
@@ -15,34 +9,75 @@ namespace WindowsFormsApp3
         public Form1()
         {
             InitializeComponent();
-            //크기가 10인 문자열 배열 생성
-            string[] arr = new string[10];
-            //1번
-            arr[1] = "동해 물과 백두산이".IndexOf("백두산").ToString();
-            //2번
-            arr[2] = "토요일에 먹는 토마토".LastIndexOf("토").ToString();
-            //3번
-            arr[3] = "질서 있는 퇴장".Contains("퇴").ToString();
-            //4번
-            arr[4] = "그 사람의 그림자는 그랬다.".Replace("그", "이").ToString();
-            //5번
-            arr[5] = "삼성 갤럭시".Insert(2, "애플");
-            //6
-            string s = "오늘은 왠지 더 배고프다";
-            arr[6] = s.Remove(s.IndexOf("더"), 2);
-            //7
-            string[] parts = "이름, 나이, 전화번호".Split(',');
-            arr[7] = parts[0].Trim();
-            arr[8] = parts[1].Trim();
-            arr[9] = parts[2].Trim();
-            //8
-            arr[9] = "우리 나라 만세".Substring(2, 4);
 
-            textBox1.Clear();
-            foreach(string item in arr)
-            {
-                textBox1.AppendText(item + Environment.NewLine);
-            }
+            // 여러 줄 사용
+            textBox1.Multiline = true;
+
+            // 1번 과제
+            textBox1.AppendText(RunStringExamples.BuildResult());
+            textBox1.AppendText(Environment.NewLine + Environment.NewLine);
+
+            // 2번 과제
+            textBox1.AppendText(RunQuoteExamples.BuildResult());
+            textBox1.AppendText(Environment.NewLine + Environment.NewLine);
+
+            // 3번 과제
+            int a = 17;
+            int b = 5;
+            int[] results = MyFunctions.DivideInts(a, b);
+            int quotient = results[0];
+            int remainder = results[1];
+
+            textBox1.AppendText($"첫 번째 수: {a}{Environment.NewLine}");
+            textBox1.AppendText($"두 번째 수: {b}{Environment.NewLine}");
+            textBox1.AppendText($"몫: {quotient}{Environment.NewLine}");
+            textBox1.AppendText($"나머지: {remainder}{Environment.NewLine}");
+            textBox1.AppendText(Environment.NewLine);
+
+
+
         }
+        // 4번 과제: 동전 던지기 
+        private void button1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        //5번 과제
+        private void buttonRun_Click(object sender, EventArgs e)
+        {
+            bool finalValue;
+            if (!string.IsNullOrWhiteSpace(textBoxInput.Text))
+            {
+                bool parsed;
+                if (!bool.TryParse(textBoxInput.Text, out parsed))
+                {
+                    textBoxResult.Text = "true 또는 false만 입력 가능";
+                    return;
+                }
+                finalValue = parsed;
+
+            }
+            else
+            {
+                //text가 비어잇으면 라디오
+                if (radioTrue.Checked)
+                    finalValue = true;
+                else if (radioFalse.Checked)
+                    finalValue = false;
+                else
+                {
+                    textBoxResult.Text = "값을 입력하거나 true/false 중 하나 선택 ㄱ";
+                    return;
+
+                }
+            }
+            bool gameResult = IF.CoinGame(finalValue);
+
+            // --- 4) 결과 출력 ---
+            textBoxResult.Text = gameResult ? "승리" : "패배";
+
+        }
+
     }
 }
